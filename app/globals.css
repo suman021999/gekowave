@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ * Theme tokens. `dark` on <html> flips the palette; the inline script in
+ * app/layout.tsx sets that class before first paint so there is no flash.
+ * Channels are space separated so Tailwind opacity modifiers work.
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* light */
+  --c-bg: 245 246 250;
+  --c-surface: 255 255 255;
+  --c-surface-2: 240 242 248;
+  --c-line: 225 228 238;
+  --c-fg: 21 24 33;
+  --c-fg-muted: 82 88 105;
+  --c-fg-faint: 132 139 156;
+  --c-hover: 15 18 30;
+
+  --c-brand-100: 236 234 255;
+  --c-brand-200: 205 200 255;
+  --c-brand-300: 106 72 245;
+  --c-brand-400: 106 72 245;
+  --c-brand-500: 106 72 245;
+  --c-brand-600: 92 58 214;
+  --c-brand-700: 74 43 171;
+
+  --c-accent: 226 96 12;
+
+  --shadow-card: 0 1px 2px rgba(15, 18, 35, 0.06), 0 10px 26px rgba(15, 18, 35, 0.07);
+
+  --grad-a: rgba(106, 72, 245, 0.1);
+  --grad-b: rgba(255, 138, 61, 0.1);
+  --skeleton-sheen: rgba(15, 18, 35, 0.06);
+
+  color-scheme: light;
+}
+
+.dark {
+  /* dark */
+  --c-bg: 8 8 12;
+  --c-surface: 18 19 27;
+  --c-surface-2: 23 25 36;
+  --c-line: 42 46 66;
+  --c-fg: 233 236 244;
+  --c-fg-muted: 154 162 180;
+  --c-fg-faint: 108 116 134;
+  --c-hover: 255 255 255;
+
+  --c-brand-100: 228 226 255;
+  --c-brand-200: 203 199 255;
+  --c-brand-300: 169 163 255;
+  --c-brand-400: 139 128 255;
+  --c-brand-500: 124 107 255;
+  --c-brand-600: 106 72 245;
+  --c-brand-700: 90 52 214;
+
+  --c-accent: 255 138 61;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+
+  --grad-a: rgba(106, 72, 245, 0.16);
+  --grad-b: rgba(255, 138, 61, 0.08);
+  --skeleton-sheen: rgba(255, 255, 255, 0.06);
+
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-bg font-sans text-fg antialiased;
+  background-image:
+    radial-gradient(900px 420px at 12% -8%, var(--grad-a), transparent 60%),
+    radial-gradient(700px 380px at 92% 0%, var(--grad-b), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(var(--c-brand-500) / 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-line)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line));
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-line bg-surface/80 backdrop-blur-sm;
+  }
+
+  .chip {
+    @apply inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border border-line bg-surface2 px-3 py-1.5 text-xs font-semibold text-fg-muted transition hover:border-brand-500/60 hover:text-fg;
+  }
+
+  .chip-active {
+    @apply border-brand-500 bg-brand-500/20 text-fg;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-glow hover:bg-brand-500;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-hover/[0.04] text-fg hover:bg-hover/[0.09];
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface2 px-3.5 py-2.5 text-sm text-fg outline-none transition placeholder:text-fg-faint focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-surface2;
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, var(--skeleton-sheen), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+
+  /* small labels that must stay legible in both palettes */
+  .tag {
+    @apply rounded-full border border-line bg-surface2 px-2.5 py-1 text-[11px] font-semibold text-fg-muted;
+  }
+
+  .tag-accent {
+    @apply rounded-md bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white;
+  }
+
+  .tag-star {
+    @apply rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-600 dark:text-amber-300;
+  }
+
+  .tag-on {
+    @apply rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-300;
+  }
+
+  .tag-done {
+    @apply rounded-full bg-sky-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-sky-600 dark:text-sky-300;
+  }
+
+  .tag-pause {
+    @apply rounded-full bg-amber-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-600 dark:text-amber-300;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* keep the reader images seamless in vertical strip mode */
+.reader-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * Optional "white paper" backdrop for the reader. Manga pages are often black
+ * and white, so a white gutter looks more natural than the app chrome.
+ */
+[data-reader-paper="white"] {
+  background: #fff;
+}
+[data-reader-paper="white"] .reader-page-slot {
+  background: #fff;
+}
+[data-reader-paper="sepia"] {
+  background: #f4ecd8;
+}
+[data-reader-paper="sepia"] .reader-page-slot {
+  background: #f4ecd8;
+}
